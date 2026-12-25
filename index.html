@@ -34,10 +34,37 @@ button.alt{background:#e3e8ef;color:#1c2430}
 #paper{max-width:100%}
 @media(max-width:700px){#paper{width:auto;min-height:0;padding:24px 18px;font-size:13pt}}
 @media print{.bar{display:none}.wrap{padding:0}#paper{max-width:none;padding:0;font-size:14pt}}
+
+body{min-height:100vh;background:var(--bg);color:var(--ink)}
+body{--bg:linear-gradient(160deg,#ffe3ec,#ffd1dc 50%,#fff0f3);--ink:#a32b4f;--btn:#e0557b;--deco:"♥"}
+body[data-theme=dem]{--bg:linear-gradient(160deg,#141a3c,#2d2a66);--ink:#ffe9a8;--btn:#6c63d9;--deco:"★"}
+body[data-theme=matcha]{--bg:linear-gradient(160deg,#e3f1d3,#c6e2b5);--ink:#3d6b35;--btn:#5a8f4a;--deco:"✿"}
+body[data-theme=troi]{--bg:linear-gradient(160deg,#cfeaff,#eef8ff);--ink:#1d5c8f;--btn:#2f86c5;--deco:"☁"}
+.bar{position:relative;flex-wrap:wrap;z-index:2}
+.bar button{background:var(--btn)}
+.bar button[aria-pressed=true]{outline:3px solid var(--ink);outline-offset:2px}
+.hello{position:relative;z-index:1;text-align:center;font-weight:700;font-size:22px;margin:0 16px 12px}
+.mascots{display:flex;justify-content:center;gap:24px;margin:0 0 8px;position:relative;z-index:1}
+.mascots svg{width:min(150px,40vw);animation:bob 3s ease-in-out infinite}
+.mascots svg+svg{animation-delay:-1.5s}
+.wrap{position:relative;z-index:1}
+.sky{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.sky i{position:absolute;bottom:-40px;font-style:normal;color:var(--btn);opacity:.45;animation:up linear infinite}
+.sky i::before{content:var(--deco)}
+.tear{animation:drip 1.8s ease-in infinite}
+@keyframes bob{50%{transform:translateY(-8px)}}
+@keyframes up{to{transform:translateY(-110vh) rotate(180deg)}}
+@keyframes drip{70%{opacity:1}100%{transform:translateY(14px);opacity:0}}
+@media(min-width:1150px){.mascots{display:contents}.mascots svg{position:fixed;bottom:24px;width:calc((100vw - 840px)/2);max-width:240px}.mascots svg:first-child{left:10px}.mascots svg+svg{right:10px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}.sky{display:none}}
+@media print{body{background:#fff;min-height:0}.hello,.mascots,.sky{display:none!important}}
 </style>
 </head>
 <body>
-<div class="bar"><button id="in">In / Lưu PDF</button><button id="word">Tải file Word</button></div>
+<div class="sky" aria-hidden="true"></div>
+<div class="bar"><button data-set="hong">Hồng</button><button data-set="dem">Đêm sao</button><button data-set="matcha">Matcha</button><button data-set="troi">Trời xanh</button><button id="in">In / Lưu PDF</button><button id="word">Tải file Word</button></div>
+<p class="hello">Chị Hoa ơi, em xin lỗi ạ 🥺</p>
+<div class="mascots"><svg viewBox="0 0 200 220" role="img" aria-label="Gấu xin lỗi"><circle cx="52" cy="42" r="26" fill="#b98259"/><circle cx="148" cy="42" r="26" fill="#b98259"/><circle cx="52" cy="42" r="13" fill="#f1c9a5"/><circle cx="148" cy="42" r="13" fill="#f1c9a5"/><ellipse cx="100" cy="176" rx="56" ry="42" fill="#b98259"/><circle cx="100" cy="92" r="66" fill="#c99266"/><ellipse cx="100" cy="114" rx="28" ry="21" fill="#f6dcc2"/><ellipse cx="100" cy="105" rx="9" ry="6" fill="#3b2a2a"/><circle cx="78" cy="92" r="8" fill="#3b2a2a"/><circle cx="122" cy="92" r="8" fill="#3b2a2a"/><circle cx="81" cy="89" r="3" fill="#fff"/><circle cx="125" cy="89" r="3" fill="#fff"/><path class="tear" d="M72 103q-7 11 0 14q7-3 0-14z" fill="#7cc7f5"/><ellipse cx="62" cy="111" rx="11" ry="6" fill="#ff9aa8" opacity=".7"/><ellipse cx="138" cy="111" rx="11" ry="6" fill="#ff9aa8" opacity=".7"/><path d="M90 126q10-9 20 0" fill="none" stroke="#3b2a2a" stroke-width="3" stroke-linecap="round"/><path d="M100 196C62 172 62 142 82 142q13 0 18 13q5-13 18-13c20 0 20 30-18 54z" fill="#f2537a"/><circle cx="68" cy="168" r="15" fill="#c99266"/><circle cx="132" cy="168" r="15" fill="#c99266"/></svg><svg viewBox="0 0 200 220" role="img" aria-label="Mèo xin lỗi"><path d="M148 190q48-4 36-52" fill="none" stroke="#f2a65a" stroke-width="16" stroke-linecap="round"/><path d="M40 70L38 14l46 26zM160 70l2-56l-46 26z" fill="#f2a65a"/><path d="M48 52l-2-24l22 13zM152 52l2-24l-22 13z" fill="#ffc2c8"/><ellipse cx="100" cy="176" rx="54" ry="40" fill="#f2a65a"/><ellipse cx="100" cy="96" rx="70" ry="62" fill="#f8b76b"/><path d="M93 108h14l-7 8z" fill="#d9536a"/><circle cx="78" cy="92" r="8" fill="#3b2a2a"/><circle cx="122" cy="92" r="8" fill="#3b2a2a"/><circle cx="81" cy="89" r="3" fill="#fff"/><circle cx="125" cy="89" r="3" fill="#fff"/><path class="tear" d="M72 103q-7 11 0 14q7-3 0-14z" fill="#7cc7f5"/><ellipse cx="62" cy="111" rx="11" ry="6" fill="#ff9aa8" opacity=".7"/><ellipse cx="138" cy="111" rx="11" ry="6" fill="#ff9aa8" opacity=".7"/><path d="M88 128q6-9 12 0q6-9 12 0" fill="none" stroke="#3b2a2a" stroke-width="3" stroke-linecap="round"/><path d="M22 100l32 6M22 118l32-4M178 100l-32 6M178 118l-32-4" stroke="#3b2a2a" stroke-width="2"/><rect x="55" y="152" width="90" height="46" rx="8" fill="#fff" stroke="#d9536a" stroke-width="3"/><text x="100" y="181" text-anchor="middle" font-size="17" font-weight="700" fill="#d9536a">Xin lỗi ạ</text><circle cx="56" cy="174" r="13" fill="#f8b76b"/><circle cx="144" cy="174" r="13" fill="#f8b76b"/></svg></div>
 <div class="wrap"><article id="paper">
 <p class="c"><b>CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM</b></p>
 <p class="c"><b><u>Độc lập - Tự do - Hạnh phúc</u></b></p>
@@ -54,11 +81,42 @@ button.alt{background:#e3e8ef;color:#1c2430}
 const $=id=>document.getElementById(id);
 $("in").onclick=()=>window.print();
 $("word").onclick=()=>{
- const doc=`<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word"><head><meta charset="utf-8"><style>@page S{size:21cm 29.7cm;margin:2cm 1.5cm 2cm 3cm}div.S{page:S}body{font-family:'Times New Roman';font-size:14pt}p{margin:0 0 6pt;text-align:justify;text-indent:1cm}p.c{text-align:center;text-indent:0;margin:0}h3{font-size:14pt;margin:8pt 0 6pt}table{width:100%}td{text-align:center;vertical-align:top}</style></head><body><div class="S">${$("paper").innerHTML}</div></body></html>`;
+ const doc=`<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word"><head><meta charset="utf-8"><style>@page S{size:21cm 29.7cm;margin:2cm 1.5cm 2cm 3cm}div.S{page:S}body{font-family:'Times New Roman';font-size:14pt}p{margin:0 0 6pt;text-align:justify;text-indent:1cm}p.c{text-align:center;text-indent:0;margin:0}h3{font-size:14pt;margin:8pt 0 6pt}table{width:100%}td{text-align:center;vertical-align:top}
+body{min-height:100vh;background:var(--bg);color:var(--ink)}
+body{--bg:linear-gradient(160deg,#ffe3ec,#ffd1dc 50%,#fff0f3);--ink:#a32b4f;--btn:#e0557b;--deco:"♥"}
+body[data-theme=dem]{--bg:linear-gradient(160deg,#141a3c,#2d2a66);--ink:#ffe9a8;--btn:#6c63d9;--deco:"★"}
+body[data-theme=matcha]{--bg:linear-gradient(160deg,#e3f1d3,#c6e2b5);--ink:#3d6b35;--btn:#5a8f4a;--deco:"✿"}
+body[data-theme=troi]{--bg:linear-gradient(160deg,#cfeaff,#eef8ff);--ink:#1d5c8f;--btn:#2f86c5;--deco:"☁"}
+.bar{position:relative;flex-wrap:wrap;z-index:2}
+.bar button{background:var(--btn)}
+.bar button[aria-pressed=true]{outline:3px solid var(--ink);outline-offset:2px}
+.hello{position:relative;z-index:1;text-align:center;font-weight:700;font-size:22px;margin:0 16px 12px}
+.mascots{display:flex;justify-content:center;gap:24px;margin:0 0 8px;position:relative;z-index:1}
+.mascots svg{width:min(150px,40vw);animation:bob 3s ease-in-out infinite}
+.mascots svg+svg{animation-delay:-1.5s}
+.wrap{position:relative;z-index:1}
+.sky{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.sky i{position:absolute;bottom:-40px;font-style:normal;color:var(--btn);opacity:.45;animation:up linear infinite}
+.sky i::before{content:var(--deco)}
+.tear{animation:drip 1.8s ease-in infinite}
+@keyframes bob{50%{transform:translateY(-8px)}}
+@keyframes up{to{transform:translateY(-110vh) rotate(180deg)}}
+@keyframes drip{70%{opacity:1}100%{transform:translateY(14px);opacity:0}}
+@media(min-width:1150px){.mascots{display:contents}.mascots svg{position:fixed;bottom:24px;width:calc((100vw - 840px)/2);max-width:240px}.mascots svg:first-child{left:10px}.mascots svg+svg{right:10px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}.sky{display:none}}
+@media print{body{background:#fff;min-height:0}.hello,.mascots,.sky{display:none!important}}
+</style></head><body><div class="S">${$("paper").innerHTML}</div></body></html>`;
  const a=document.createElement("a");
  a.href=URL.createObjectURL(new Blob(["\ufeff",doc],{type:"application/msword"}));
  a.download="Ban kiem diem.doc"; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),1000);
 };
+
+const themes=document.querySelectorAll("[data-set]");
+function setTheme(t){if(![...themes].some(b=>b.dataset.set===t))t="hong";document.body.dataset.theme=t;themes.forEach(b=>b.setAttribute("aria-pressed",b.dataset.set===t))}
+themes.forEach(b=>b.onclick=()=>{setTheme(b.dataset.set);history.replaceState(null,"","#"+b.dataset.set)});
+setTheme(location.hash.slice(1));
+const sky=document.querySelector(".sky");
+for(let n=0;n<22;n++){const i=document.createElement("i");i.style.cssText=`left:${Math.random()*100}%;font-size:${14+Math.random()*22}px;animation-duration:${9+Math.random()*10}s;animation-delay:-${Math.random()*18}s`;sky.appendChild(i)}
 </script>
 </body>
 </html>
