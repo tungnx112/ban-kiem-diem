@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Bản kiểm điểm cá nhân</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,"Segoe UI",Arial,sans-serif;background:#eef1f5;color:#1c2430}
+header{padding:14px 20px;background:#14365c;color:#fff}
+header h1{margin:0;font-size:20px}
+header p{margin:4px 0 0;font-size:13px;opacity:.85}
+main{display:grid;grid-template-columns:minmax(300px,420px) 1fr;gap:18px;padding:18px;align-items:start}
+form{background:#fff;border-radius:10px;padding:16px}
+label{display:block;font-size:13px;font-weight:600;margin:10px 0 4px}
+input,textarea,select{width:100%;padding:8px;border:1px solid #c6ceda;border-radius:6px;font:inherit;font-size:14px}
+textarea{min-height:76px;resize:vertical}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+button{padding:9px 14px;border:0;border-radius:6px;background:#14365c;color:#fff;font:inherit;font-size:14px;cursor:pointer}
+button.alt{background:#e3e8ef;color:#1c2430}
+.wrap{overflow:auto}
+#paper{background:#fff;width:210mm;min-height:297mm;margin:0 auto;padding:20mm 15mm 20mm 30mm;font-family:"Times New Roman",serif;font-size:14pt;line-height:1.4;color:#000;box-shadow:0 2px 12px #0002}
+#paper p{margin:0 0 6pt;text-align:justify;text-indent:1cm}
+#paper .c{text-align:center;text-indent:0;margin:0}
+#paper h3{font-size:14pt;margin:8pt 0 6pt}
+#paper table{width:100%;border-collapse:collapse}
+#paper td{vertical-align:top;text-align:center}
+@media(max-width:900px){main{grid-template-columns:1fr}}
+@page{size:A4;margin:20mm 15mm 20mm 30mm}
+@media print{body{background:#fff}header,form{display:none}main{display:block;padding:0}.wrap{overflow:visible}#paper{width:auto;min-height:0;margin:0;padding:0;box-shadow:none}}
+.bar{display:flex;gap:8px;justify-content:center;padding:16px}
+.wrap{padding:0 16px 24px}
+#paper{max-width:100%}
+@media(max-width:700px){#paper{width:auto;min-height:0;padding:24px 18px;font-size:13pt}}
+@media print{.bar{display:none}.wrap{padding:0}#paper{max-width:none;padding:0;font-size:14pt}}
+</style>
+</head>
+<body>
+<div class="bar"><button id="in">In / Lưu PDF</button><button id="word">Tải file Word</button></div>
+<div class="wrap"><article id="paper">
+<p class="c"><b>CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM</b></p>
+<p class="c"><b><u>Độc lập - Tự do - Hạnh phúc</u></b></p>
+<p class="c" style="text-align:right;margin:10pt 0"><i>Hà Nội, ngày 25 tháng 12 năm 2026</i></p>
+<p class="c" style="font-size:16pt;margin:14pt 0 8pt"><b>BẢN KIỂM ĐIỂM CÁ NHÂN</b></p>
+<p class="c" style="margin-bottom:10pt"><b>Kính gửi:</b> Chị Lê Thị Mai Hoa</p>
+<p>Em tên là: <b>Ngô Xuân Tùng</b></p>
+<p>Em xin tự nghiêm khắc kiểm điểm và nhận lỗi của bản thân mình như sau:</p>
+<p><b>Nội dung sự việc:</b> Vào khoảng 22h00 tối ngày 22/12, em đã có hành động không đúng với chị. Em tự nhận thấy lỗi của mình là không đúng và đã ăn năn hối cải.</p>
+<p>Em xin hứa lần sau sẽ không tái phạm (không có lần sau), nếu có em sẽ chịu mọi hình thức kỷ luật đến từ phía Tòa.</p>
+<table style="margin-top:14pt"><tr><td style="width:50%"></td><td><b>Kí tên</b><br><br><br><br><br><b>Tùng</b></td></tr></table>
+</article></div>
+<script>
+const $=id=>document.getElementById(id);
+$("in").onclick=()=>window.print();
+$("word").onclick=()=>{
+ const doc=`<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word"><head><meta charset="utf-8"><style>@page S{size:21cm 29.7cm;margin:2cm 1.5cm 2cm 3cm}div.S{page:S}body{font-family:'Times New Roman';font-size:14pt}p{margin:0 0 6pt;text-align:justify;text-indent:1cm}p.c{text-align:center;text-indent:0;margin:0}h3{font-size:14pt;margin:8pt 0 6pt}table{width:100%}td{text-align:center;vertical-align:top}</style></head><body><div class="S">${$("paper").innerHTML}</div></body></html>`;
+ const a=document.createElement("a");
+ a.href=URL.createObjectURL(new Blob(["\ufeff",doc],{type:"application/msword"}));
+ a.download="Ban kiem diem.doc"; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+};
+</script>
+</body>
+</html>
